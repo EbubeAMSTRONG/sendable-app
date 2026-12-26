@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reply | Sendable</title>
+  <meta name="theme-color" content="#0a4a54">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body class="app">
+  <header class="top"><a class="wordmark" href="./">Sendable</a><button type="button" class="key-button" id="key-open">Use my Gemini key</button></header>
+  <dialog id="key-dialog" aria-labelledby="key-title">
+    <form method="dialog" class="panel">
+      <h2 id="key-title">Use your own Gemini key</h2>
+      <p>Replies then come from Google’s Gemini and count towards your key’s limit. <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Get a free key from Google</a></p>
+      <label for="key-input">Gemini API key</label>
+      <input type="password" id="key-input" autocomplete="off" required pattern="\s*[\w.\-]{20,200}\s*" title="Paste the whole key, with no spaces inside it.">
+      <button class="button" value="save">Save key</button>
+      <button class="button quiet" value="remove" formnovalidate id="key-remove">Remove my key</button>
+      <button class="button quiet" value="cancel" formnovalidate>Cancel</button>
+      <p class="small">Your key is saved in this browser and goes only to Google.</p>
+      <p class="small">With a free key, Google may use what you send to improve its products, and its reviewers may read it. Crop out names and personal details. In the UK, EEA and Switzerland, Google’s terms call for a key with billing turned on.</p>
+    </form>
+  </dialog>
+  <p class="strip" id="offline" role="status"></p>
+  <div class="strip" id="install" hidden>
+    <p>Keep Sendable next to your chats.</p>
+    <button type="button" class="copy" id="install-yes">Install app</button>
+    <button type="button" class="key-button" id="install-no">Not now</button>
+  </div>
+  <main>
+    <section id="reply" class="view" aria-labelledby="reply-title">
+      <div class="stage">
+        <h1 id="reply-title">What did they say?</h1>
+        <p class="hint">Add a screenshot of the chat or their profile.</p>
+        <p class="status" role="status"></p>
+        <p class="error" role="alert"></p>
+        <ul class="lines"></ul>
+      </div>
+      <form class="panel" data-mode="reply">
+        <div class="shot">
+          <img class="preview" alt="Your screenshot" hidden>
+          <div>
+            <label class="button quiet file"><span>Add a screenshot</span><input type="file" accept="image/*"></label>
+            <p class="small">Sent to <span data-ai>Anthropic’s Claude</span> to write replies. Crop out names and photos. <a href="./#privacy">Privacy</a></p>
+          </div>
+        </div>
+        <details>
+          <summary>Paste the text instead</summary>
+          <label for="reply-text">The last few messages</label>
+          <textarea id="reply-text" name="text" rows="4" maxlength="6000" placeholder="Them: I make the best dumplings in this city"></textarea>
+        </details>
+        <div class="slider">
+          <label for="reply-bold">How bold?</label>
+          <input type="range" id="reply-bold" name="boldness" min="1" max="5" value="3" aria-describedby="reply-level">
+          <output id="reply-level" for="reply-bold">Playful</output>
+        </div>
+        <button class="button" data-first="Get 3 replies" data-more="Get 3 more">Get 3 replies</button>
+      </form>
+    </section>
+
+    <section id="openers" class="view" aria-labelledby="openers-title" hidden>
+      <div class="stage">
+        <h1 id="openers-title">Say hello with a detail</h1>
+        <p class="hint">One real thing about them makes a better opener than any pickup line.</p>
+        <p class="status" role="status"></p>
+        <p class="error" role="alert"></p>
+        <ul class="lines"></ul>
+      </div>
+      <form class="panel" data-mode="opener">
+        <label for="opener-text">Something about them (optional)</label>
+        <textarea id="opener-text" name="text" rows="3" maxlength="6000" placeholder="Has a three-legged cat called Tripod"></textarea>
+        <div class="slider">
+          <label for="opener-bold">How bold?</label>
+          <input type="range" id="opener-bold" name="boldness" min="1" max="5" value="3" aria-describedby="opener-level">
+          <output id="opener-level" for="opener-bold">Playful</output>
+        </div>
+        <button class="button" data-first="Get 3 openers" data-more="Get 3 more">Get 3 openers</button>
+      </form>
+    </section>
+
+    <section id="coach" class="view" aria-labelledby="coach-title" hidden>
+      <div class="stage">
+        <h1 id="coach-title">How did it go?</h1>
+        <p class="hint">Log a note after you talk to someone. The coach reads your notes together and picks one thing to work on next.</p>
+        <p class="status" role="status"></p>
+        <p class="error" role="alert"></p>
+        <div class="latest"></div>
+        <details class="past" hidden>
+          <summary>Earlier notes</summary>
+          <div></div>
+        </details>
+      </div>
+      <form class="panel" id="coach-form">
+        <label for="coach-name">Who or where (optional)</label>
+        <input type="text" id="coach-name" name="title" maxlength="100" autocomplete="off" placeholder="Bookshop, Saturday">
+        <label for="coach-well">What went well</label>
+        <textarea id="coach-well" name="well" rows="2" maxlength="1500"></textarea>
+        <label for="coach-improve">What could improve</label>
+        <textarea id="coach-improve" name="improve" rows="2" maxlength="1500"></textarea>
+        <details>
+          <summary>Add what was said</summary>
+          <label for="coach-said">As much as you remember</label>
+          <textarea id="coach-said" name="said" rows="4" maxlength="6000" placeholder="Me: Is that one any good?"></textarea>
+        </details>
+        <button class="button">Get coached</button>
+        <p class="small">Notes are saved only in this browser. Your last 10 go to <span data-ai>Anthropic’s Claude</span> each time you ask. Leave out full names. <a href="./#privacy">Privacy</a></p>
+      </form>
+    </section>
+
+    <section id="advice" class="view" aria-labelledby="advice-title" hidden>
+      <div class="stage">
+        <h1 id="advice-title">Ask about anything dating</h1>
+        <div class="starters">
+          <button type="button">They stopped replying. Should I text again?</button>
+          <button type="button">How do I ask someone out over text?</button>
+          <button type="button">What do I text after a first date?</button>
+        </div>
+        <ol class="log" aria-live="polite"></ol>
+        <p class="status" role="status"></p>
+        <p class="error" role="alert"></p>
+      </div>
+      <form class="panel" id="chat-form">
+        <label for="chat-text">Your question</label>
+        <textarea id="chat-text" name="text" rows="2" maxlength="4000" required></textarea>
+        <button class="button">Ask</button>
+        <p class="small">Clears when you close or reload Sendable.</p>
+      </form>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Main">
+    <a href="#reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Reply</a>
+    <a href="#openers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v5M12 15v5M4 12h5M15 12h5M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5L15 9M9 15l-2.5 2.5"/></svg>Openers</a>
+    <a href="#coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Coach</a>
+    <a href="#advice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Advice</a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sendable: replies you’d actually send</title>
+  <meta name="description" content="Add a screenshot of a chat and get three replies you’d actually send. Free with your own Gemini key.">
+  <meta name="theme-color" content="#0a4a54">
+  <link rel="preload" href="fonts/m-plus-rounded-1c-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="landing.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="screen">
+    <header class="top wrap">
+      <a class="wordmark" href="./">Sendable</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap">
+        <div class="offer">
+          <div>
+            <h1>Add the chat. Get your next line.</h1>
+            <p>Sendable reads a screenshot and writes three replies you’d actually send. Free with your own Google Gemini key.</p>
+          </div>
+          <a class="button" href="app#reply">Reply to a chat</a>
+        </div>
+        <figure class="duet">
+          <figcaption>Made-up example. Slide to change how bold the reply is.</figcaption>
+          <p class="lyric theirs"><span class="who">Them</span> I make the best dumplings in this city</p>
+          <p class="lyric yours"><span class="who">You</span> <span class="fill sung" id="demo-line">Bold claim. I’m free Thursday to fact-check it.</span></p>
+          <div class="slider">
+            <label for="demo-bold">How bold?</label>
+            <input type="range" id="demo-bold" min="1" max="5" value="3" aria-describedby="demo-level">
+            <output id="demo-level" for="demo-bold">Playful</output>
+          </div>
+        </figure>
+      </section>
+
+      <section class="how" id="how">
+        <div class="wrap">
+          <img src="img/app-reply.webp" width="780" height="1688" loading="lazy" alt="The Sendable app showing three suggested replies to a made-up chat, each with a Copy button.">
+          <div>
+            <h2>You stay the one texting</h2>
+            <ol>
+              <li><h3>Screenshot the chat</h3><p>From any app. A dating profile works too, or you can paste the text.</p></li>
+              <li><h3>Pick a line</h3><p>You get three, and each says which detail it picked up on. Slide it bolder or gentler and ask for more.</p></li>
+              <li><h3>Send it yourself</h3><p>Copy the line and change what you like. Sendable never logs in to your apps or messages anyone.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="openers">
+        <div class="wrap">
+          <h2>A detail beats a pickup line</h2>
+          <p>Tell Sendable one thing about them and it writes an opener only they could get.</p>
+          <dl>
+            <div><dt>Has a three-legged cat called Tripod</dt><dd>Does Tripod approve your matches, or just veto them?</dd></div>
+            <div><dt>Ran a marathon dressed as a lobster</dt><dd>Be honest, did the claws cost you time?</dd></div>
+            <div><dt>Says they’re always 10 minutes late</dt><dd>So if I say 7, we both know I mean 7:10.</dd></div>
+          </dl>
+          <p class="note">Made-up examples.</p>
+          <a class="button dark" href="app#openers">Write an opener</a>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy">
+        <div class="wrap">
+          <h2>What happens to your screenshot</h2>
+          <ul>
+            <li>It’s shrunk on your phone, then sent to the AI that writes the replies: straight to Google’s Gemini if you use your own key, or through Sendable to Anthropic’s Claude if you don’t.</li>
+            <li>Sendable doesn’t save it. Google and Anthropic may keep it for a while under their own terms.</li>
+            <li>It includes someone else’s messages. Crop out names, photos and anything the reply doesn’t need.</li>
+            <li>With a free Gemini key, Google may use it to improve its products, and its reviewers may read it.</li>
+            <li>Coach notes are saved only in your browser. Your last 10 go to the AI each time you ask for coaching.</li>
+            <li>Sendable is for adults. Don’t use it for a chat with anyone under 18.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="install">
+        <div class="wrap">
+          <h2>Keep it next to your chats</h2>
+          <p>Open Sendable on your phone, then add it to your home screen.</p>
+          <ul>
+            <li><strong>iPhone:</strong> tap Share, then Add to Home Screen.</li>
+            <li><strong>Android:</strong> open the browser menu, then tap Install app or Add to home screen.</li>
+          </ul>
+          <a class="button dark" href="app">Open Sendable</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><p>The AI can misread a chat, so check a line before you send it.</p></footer>
+  </div>
+</body>
+</html>

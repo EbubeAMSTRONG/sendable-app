@@ -1,0 +1,15 @@
+{
+  "name": "Sendable",
+  "short_name": "Sendable",
+  "description": "Replies you'd actually send, from a screenshot of the chat.",
+  "start_url": "app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a4a54",
+  "theme_color": "#0a4a54",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
